@@ -1,0 +1,357 @@
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --r: #e8161a;
+  --g: #27e000;
+  --b: #00aef0;
+  --y: #f8c800;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  height: 100%;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Fredoka", system-ui, sans-serif;
+  color: #fff;
+  background: #5a2a1a
+    repeating-linear-gradient(
+      90deg,
+      #5e2c1b 0 90px,
+      #512414 90px 94px,
+      #63301e 94px 190px,
+      #4d2113 190px 194px
+    );
+  touch-action: none;
+}
+#app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.bar {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  gap: 1.2vmin;
+  align-items: center;
+  background: #2a1a14;
+  padding: 1vmin;
+  border-radius: 1.2vmin;
+  font-weight: 700;
+  font-size: clamp(16px, 4.6vmin, 34px);
+}
+.bar.top {
+  top: 1.5vmin;
+  transform: translateX(-50%) rotate(180deg);
+}
+.bar.bot {
+  bottom: 1.5vmin;
+  transform: translateX(-50%);
+}
+.sc {
+  min-width: 9vmin;
+  text-align: center;
+  padding: 0.3vmin 1.6vmin;
+  background: #1d120d;
+  border: 0.4vmin solid;
+}
+.tm-wrap {
+  padding: 0 2vmin;
+  white-space: nowrap;
+}
+#pause {
+  position: absolute;
+  left: 1.5vmin;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 9vmin;
+  height: 9vmin;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: #2a1a14;
+  color: #fff;
+  font-size: clamp(18px, 4vmin, 30px);
+  cursor: pointer;
+}
+#pause:focus-visible,
+.pad:focus-visible,
+.ov button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.box {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(42vmin, 300px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #f2c80f;
+  border-radius: 3vmin;
+  box-shadow:
+    0 1.4vmin 0 #b8960a,
+    0 3vmin 3vmin #0006;
+}
+.plate {
+  position: absolute;
+  inset: 13%;
+  background: #fff;
+  border-radius: 2vmin;
+  border: 1vmin solid #bfc4c8;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+#item {
+  transform: rotate(-45deg);
+  font-size: min(15vmin, 110px);
+  line-height: 1;
+  text-align: center;
+}
+.coin {
+  animation: pop 0.18s ease-out;
+}
+.bomb {
+  animation: shake 0.25s infinite;
+}
+@keyframes pop {
+  from {
+    transform: rotate(-45deg) scale(0.4);
+  }
+  to {
+    transform: rotate(-45deg) scale(1);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: rotate(-49deg);
+  }
+  50% {
+    transform: rotate(-41deg);
+  }
+}
+.pad {
+  position: absolute;
+  width: min(34vmin, 230px);
+  aspect-ratio: 1;
+  border: 1vmin solid #fff;
+  border-radius: 30%;
+  color: #fff;
+  font:
+    700 clamp(14px, 3vmin, 22px) "Fredoka",
+    sans-serif;
+  cursor: pointer;
+  box-shadow: inset 0 -1.6vmin 0 #0003;
+}
+.pad span.k {
+  opacity: 0.7;
+}
+.pad[data-p="y"] {
+  left: -3vmin;
+  top: -3vmin;
+  background: var(--y);
+  padding: 6vmin 0 0 6vmin;
+}
+.pad[data-p="b"] {
+  right: -3vmin;
+  top: -3vmin;
+  background: var(--b);
+  padding: 6vmin 6vmin 0 0;
+}
+.pad[data-p="r"] {
+  left: -3vmin;
+  bottom: -3vmin;
+  background: var(--r);
+  padding: 0 0 6vmin 6vmin;
+}
+.pad[data-p="g"] {
+  right: -3vmin;
+  bottom: -3vmin;
+  background: var(--g);
+  padding: 0 6vmin 6vmin 0;
+}
+.pad:active {
+  filter: brightness(0.85);
+}
+.pad.stun {
+  filter: grayscale(0.8) brightness(0.8);
+  animation: wob 0.3s 4;
+}
+@keyframes wob {
+  50% {
+    transform: translateX(1vmin);
+  }
+}
+.pop {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translateX(-50%);
+  font-size: clamp(20px, 5vmin, 36px);
+  pointer-events: none;
+  opacity: 0;
+  text-shadow: 0 2px 4px #0008;
+}
+.pad[data-p="y"] .pop,
+.pad[data-p="b"] .pop {
+  transform: translateX(-50%) rotate(180deg);
+  top: auto;
+  bottom: -6vmin;
+}
+.pop.go {
+  animation: fl 0.9s ease-out;
+}
+@keyframes fl {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    margin-top: -6vmin;
+  }
+}
+.ov {
+  position: absolute;
+  inset: 0;
+  background: #1d120dd9;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 4vmin;
+  z-index: 5;
+}
+.ov[hidden] {
+  display: none;
+}
+.ov div {
+  max-width: 30rem;
+}
+.ov h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(34px, 9vmin, 64px);
+}
+.ov p {
+  margin: 0 0 1.4rem;
+  font-size: clamp(15px, 3.2vmin, 20px);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.ov button {
+  font:
+    700 1.3rem "Fredoka",
+    sans-serif;
+  padding: 0.7rem 2.2rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--y);
+  color: #2a1a14;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bomb,
+  .pad.stun,
+  .coin {
+    animation: none;
+  }
+}
+
+/* ---- setup screen, bots, hidden seats ---- */
+.pad[hidden],
+.sc[hidden],
+.bar[hidden] {
+  display: none;
+}
+.pad.bot {
+  cursor: default;
+}
+.ov {
+  overflow: auto;
+}
+#setup {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.4rem;
+}
+#setup[hidden],
+.row[hidden],
+.ov button[hidden] {
+  display: none;
+}
+.row {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: center;
+}
+.row > span {
+  font-weight: 700;
+  font-size: clamp(13px, 2.6vmin, 16px);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+}
+.seg {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: #2a1a14;
+  border-radius: 2rem;
+}
+.ov .seg button {
+  font: 700 1.05rem "Fredoka", sans-serif;
+  padding: 0.45rem 1.2rem;
+  background: transparent;
+  color: #fff;
+}
+.ov .seg button[aria-pressed="true"] {
+  background: var(--y);
+  color: #2a1a14;
+}
+.seats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+  width: 100%;
+}
+.ov .seat {
+  --c: #fff;
+  font: 700 1rem "Fredoka", sans-serif;
+  padding: 0.65rem 0.8rem;
+  border: 0.25rem solid var(--c);
+  border-radius: 1rem;
+  background: #2a1a14;
+  color: #fff;
+}
+.ov .seat[data-p="y"] { --c: var(--y); }
+.ov .seat[data-p="b"] { --c: var(--b); }
+.ov .seat[data-p="r"] { --c: var(--r); }
+.ov .seat[data-p="g"] { --c: var(--g); }
+.ov .seat:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ov .btns {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+.ov button.alt {
+  background: transparent;
+  color: #fff;
+  border: 0.15rem solid #fff8;
+  font-size: 1rem;
+  padding: 0.5rem 1.6rem;
+}

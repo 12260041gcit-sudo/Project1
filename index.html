@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quick Hands</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="bar top">
+        <div class="sc" style="border-color: var(--b)" id="sb">0</div>
+        <div class="tm-wrap">⏱ <span class="tm">40</span></div>
+        <div class="sc" style="border-color: var(--y)" id="sy">0</div>
+      </div>
+      <div class="bar bot">
+        <div class="sc" style="border-color: var(--r)" id="sr">0</div>
+        <div class="tm-wrap">⏱ <span class="tm">40</span></div>
+        <div class="sc" style="border-color: var(--g)" id="sg">0</div>
+      </div>
+      <button id="pause" aria-label="Pause">❚❚</button>
+      <div class="box">
+        <div class="plate"><div id="item" aria-live="polite"></div></div>
+      </div>
+      <button class="pad" data-p="y" aria-label="Yellow player">
+        <span class="k">Q</span><span class="pop"></span>
+      </button>
+      <button class="pad" data-p="b" aria-label="Blue player">
+        <span class="k">P</span><span class="pop"></span>
+      </button>
+      <button class="pad" data-p="r" aria-label="Red player">
+        <span class="k">Z</span><span class="pop"></span>
+      </button>
+      <button class="pad" data-p="g" aria-label="Green player">
+        <span class="k">M</span><span class="pop"></span>
+      </button>
+      <div class="ov" id="ov">
+        <div>
+          <h1 id="ot">Quick Hands</h1>
+          <p id="op"></p>
+          <div id="setup">
+            <div class="row">
+              <span>Players</span>
+              <div
+                class="seg"
+                id="cnt"
+                role="group"
+                aria-label="Number of players"
+              >
+                <button data-n="2" aria-pressed="false">2</button>
+                <button data-n="3" aria-pressed="false">3</button>
+                <button data-n="4" aria-pressed="false">4</button>
+              </div>
+            </div>
+            <div class="row">
+              <span>Tap a seat to switch Human / Bot</span>
+              <div class="seats" id="seats">
+                <button class="seat" data-p="y"></button>
+                <button class="seat" data-p="b"></button>
+                <button class="seat" data-p="r"></button>
+                <button class="seat" data-p="g"></button>
+              </div>
+            </div>
+            <div class="row" id="dr">
+              <span>Bot level</span>
+              <div
+                class="seg"
+                id="diff"
+                role="group"
+                aria-label="Bot difficulty"
+              >
+                <button data-d="easy" aria-pressed="false">Easy</button>
+                <button data-d="medium" aria-pressed="false">Medium</button>
+                <button data-d="hard" aria-pressed="false">Hard</button>
+              </div>
+            </div>
+          </div>
+          <div class="btns">
+            <button id="ob">Start game</button>
+            <button id="os" class="alt" hidden>Change players</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
